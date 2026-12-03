@@ -1,0 +1,36 @@
+server:
+  port: 8080
+  address: 0.0.0.0
+  error:
+    include-message: never
+    include-stacktrace: never
+spring:
+  application:
+    name: cajuconecta-api
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:cajuconecta}
+    username: ${DB_USER:caju}
+    password: ${DB_PASSWORD:caju123}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  jackson:
+    default-property-inclusion: non_null
+app:
+  min-age: ${MIN_AGE:50}
+  rate-limit-multiplier: ${RATE_LIMIT_MULTIPLIER:1}
+  jwt:
+    secret: ${JWT_SECRET:troque-este-segredo-em-producao-com-pelo-menos-32-bytes}
+    access-minutes: ${JWT_ACCESS_MINUTES:15}
+    refresh-days: ${JWT_REFRESH_DAYS:14}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:8081,http://localhost:19006}
+  ai:
+    base-url: https://openrouter.ai/api/v1
+    api-key: ${OPENROUTER_API_KEY:}
+    model: ${OPENROUTER_MODEL:meta-llama/llama-3.3-70b-instruct:free}
