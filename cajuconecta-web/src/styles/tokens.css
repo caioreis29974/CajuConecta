@@ -1,0 +1,108 @@
+:root {
+  --bg: #F3F4F0;
+  --bg-glow-a: rgba(47, 143, 95, 0.13);
+  --bg-glow-b: rgba(240, 169, 59, 0.10);
+  --surface: #FFFFFF;
+  --surface-2: #E9ECE6;
+  --text: #111613;
+  --muted: #57615B;
+  --line: rgba(17, 22, 19, 0.09);
+  --line-strong: rgba(17, 22, 19, 0.18);
+  --green: #1D6A45;
+  --green-2: #2E8E5F;
+  --on-green: #FFFFFF;
+  --tint: rgba(29, 106, 69, 0.09);
+  --caju: #E2552B;
+  --gold: #F0A93B;
+  --danger: #B3261E;
+  --danger-tint: rgba(179, 38, 30, 0.08);
+  --hero-a: #0E1F17;
+  --hero-b: #1B4A33;
+  --hero-text: #F2F6F3;
+  --hero-muted: #A9BAB0;
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-line: rgba(255, 255, 255, 0.65);
+  --shadow-sm: 0 1px 2px rgba(15, 30, 22, 0.05), 0 4px 14px rgba(15, 30, 22, 0.05);
+  --shadow-md: 0 2px 4px rgba(15, 30, 22, 0.04), 0 14px 38px rgba(15, 30, 22, 0.09);
+  --shadow-lg: 0 10px 30px rgba(15, 30, 22, 0.12), 0 40px 90px rgba(15, 30, 22, 0.16);
+  --focus: #2E7DF0;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-body: 'Figtree Variable', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+
+  --r-sm: 0.875rem;
+  --r-md: 1.25rem;
+  --r-lg: 1.75rem;
+  --r-xl: 2.25rem;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --side: 17rem;
+  --user-scale: 1;
+  --screen-scale: 1;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #090C0B;
+    --bg-glow-a: rgba(111, 209, 151, 0.10);
+    --bg-glow-b: rgba(240, 169, 59, 0.06);
+    --surface: #131916;
+    --surface-2: #0F1411;
+    --text: #F2F5F3;
+    --muted: #A6B0AA;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.2);
+    --green: #6FD197;
+    --green-2: #93E6B4;
+    --on-green: #05200F;
+    --tint: rgba(111, 209, 151, 0.13);
+    --caju: #FF8359;
+    --danger: #FF8A80;
+    --danger-tint: rgba(255, 138, 128, 0.10);
+    --hero-a: #12241B;
+    --hero-b: #1D4531;
+    --glass: rgba(19, 25, 22, 0.72);
+    --glass-line: rgba(255, 255, 255, 0.08);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 14px 38px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 40px 90px rgba(0, 0, 0, 0.6);
+    --focus: #6AA6FF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #090C0B;
+  --bg-glow-a: rgba(111, 209, 151, 0.10);
+  --bg-glow-b: rgba(240, 169, 59, 0.06);
+  --surface: #131916;
+  --surface-2: #0F1411;
+  --text: #F2F5F3;
+  --muted: #A6B0AA;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.2);
+  --green: #6FD197;
+  --green-2: #93E6B4;
+  --on-green: #05200F;
+  --tint: rgba(111, 209, 151, 0.13);
+  --caju: #FF8359;
+  --danger: #FF8A80;
+  --danger-tint: rgba(255, 138, 128, 0.10);
+  --hero-a: #12241B;
+  --hero-b: #1D4531;
+  --glass: rgba(19, 25, 22, 0.72);
+  --glass-line: rgba(255, 255, 255, 0.08);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 14px 38px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 40px 90px rgba(0, 0, 0, 0.6);
+  --focus: #6AA6FF;
+  color-scheme: dark;
+}
+:root[data-theme='light'] { color-scheme: light; }
+
+/* Escala por tela: o mesmo layout cresce em monitores grandes e TVs (tudo é em rem). */
+html { font-size: calc(16px * var(--user-scale) * var(--screen-scale)); }
+@media (min-width: 1500px) { :root { --screen-scale: 1.1; } }
+@media (min-width: 1800px) { :root { --screen-scale: 1.25; } }
+@media (min-width: 2400px) { :root { --screen-scale: 1.6; } }
+@media (min-width: 3200px) { :root { --screen-scale: 2.2; } }
+@media (max-width: 360px) { :root { --screen-scale: 0.94; } }
